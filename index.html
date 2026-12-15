@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA — Independent Motion Studio</title>
+    <meta name="description" content="Advanced GSAP showcase: ScrollSmoother, ScrollTrigger, SplitText, Flip, DrawSVG, MotionPath." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+    <noscript><style>.preloader, .cursor { display: none !important; }</style></noscript>
+  </head>
+  <body>
+    <!-- ================= PRELOADER ================= -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader__panel preloader__panel--top"></div>
+      <div class="preloader__panel preloader__panel--bottom"></div>
+      <div class="preloader__inner">
+        <span class="preloader__label">Loading experience</span>
+        <span class="preloader__counter">0</span>
+        <div class="preloader__bar"><span></span></div>
+      </div>
+    </div>
+
+    <!-- ================= CURSOR ================= -->
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__ring"><span class="cursor__label"></span></div>
+      <div class="cursor__dot"></div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+    <!-- ================= NAV (outside smoother so it stays fixed) ================= -->
+    <header class="nav">
+      <a href="#top" class="nav__logo magnetic" data-scroll-to data-cursor="">NOVA®</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#work" class="magnetic" data-scroll-to data-cursor="">Work</a>
+        <a href="#services" class="magnetic" data-scroll-to data-cursor="">Services</a>
+        <a href="#lab" class="magnetic" data-scroll-to data-cursor="">Lab</a>
+        <a href="#contact" class="magnetic" data-scroll-to data-cursor="">Contact</a>
+      </nav>
+    </header>
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main>
+          <!-- ================= HERO ================= -->
+          <section class="hero" id="top">
+            <div class="hero__orbs" data-speed="0.6">
+              <span class="orb orb--1" data-depth="0.3"></span>
+              <span class="orb orb--2" data-depth="0.6"></span>
+              <span class="orb orb--3" data-depth="1"></span>
+            </div>
+
+            <p class="hero__eyebrow">Independent motion studio — Worldwide</p>
+            <h1 class="hero__title">
+              <span class="hero__line">We craft</span>
+              <span class="hero__line">motion that</span>
+              <span class="hero__line hero__line--accent">feels alive</span>
+            </h1>
+
+            <div class="hero__meta">
+              <p>We design and engineer digital experiences where every scroll, hover and transition is choreographed with intent.</p>
+              <a href="#work" class="btn magnetic" data-scroll-to data-cursor=""><span>Explore work</span><span>↓</span></a>
+            </div>
+            <span class="hero__scroll">Scroll to explore</span>
+          </section>
+
+          <!-- ================= MARQUEE ================= -->
+          <section class="marquee" aria-label="What we do">
+            <div class="marquee__row" data-direction="left">
+              <div class="marquee__track">
+                <div class="marquee__group">
+                  <span class="marquee__item">Brand identity<i aria-hidden="true">✦</i></span>
+                  <span class="marquee__item">Web experiences<i aria-hidden="true">✦</i></span>
+                  <span class="marquee__item">Motion design<i aria-hidden="true">✦</i></span>
+                  <span class="marquee__item">Creative dev<i aria-hidden="true">✦</i></span>
+                </div>
+              </div>
+            </div>
+            <div class="marquee__row marquee__row--outline" data-direction="right">
+              <div class="marquee__track">
+                <div class="marquee__group">
+                  <span class="marquee__item">3D &amp; WebGL<i aria-hidden="true">✦</i></span>
+                  <span class="marquee__item">Interaction<i aria-hidden="true">✦</i></span>
+                  <span class="marquee__item">Art direction<i aria-hidden="true">✦</i></span>
+                  <span class="marquee__item">Prototyping<i aria-hidden="true">✦</i></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ABOUT ================= -->
+          <section class="about" id="about">
+            <span class="section-label">(01) — About</span>
+            <p class="about__text" data-reveal-scrub>
+              We are a small collective of designers and engineers obsessed with the space between frames.
+              We believe interfaces should feel physical — responsive to touch, honest in their timing and
+              quietly delightful. Every transition has to earn its place.
+            </p>
+            <div class="about__stats">
+              <div class="stat" data-lag="0.1"><span class="stat__num" data-count="140" data-suffix="+">0</span><span class="stat__label">Projects shipped</span></div>
+              <div class="stat" data-lag="0.2"><span class="stat__num" data-count="32">0</span><span class="stat__label">Industry awards</span></div>
+              <div class="stat" data-lag="0.3"><span class="stat__num" data-count="12">0</span><span class="stat__label">Years in motion</span></div>
+              <div class="stat" data-lag="0.4"><span class="stat__num" data-count="98" data-suffix="%">0</span><span class="stat__label">Clients who return</span></div>
+            </div>
+          </section>
+
+          <!-- ================= WORK (horizontal) ================= -->
+          <section class="work" id="work">
+            <div class="work__track">
+              <div class="work__intro">
+                <span class="section-label">(02) — Selected work</span>
+                <h2 class="section-title" data-split>Featured projects</h2>
+                <p class="work__hint">Keep scrolling — this section moves sideways.</p>
+              </div>
+
+              <article class="project" data-cursor="View">
+                <div class="project__media" style="--g1:#ff5b2e; --g2:#ffb347">
+                  <div class="project__inner"><span class="project__glyph">H</span></div>
+                </div>
+                <div class="project__info">
+                  <span class="project__num">01</span>
+                  <h3 class="project__name">Helios</h3>
+                  <span class="project__tags">Brand system · WebGL</span>
+                </div>
+              </article>
+
+              <article class="project" data-cursor="View">
+                <div class="project__media" style="--g1:#7b5cff; --g2:#c9bcff">
+                  <div class="project__inner"><span class="project__glyph">M</span></div>
+                </div>
+                <div class="project__info">
+                  <span class="project__num">02</span>
+                  <h3 class="project__name">Monolith</h3>
+                  <span class="project__tags">E-commerce · Motion</span>
+                </div>
+              </article>
+
+              <article class="project" data-cursor="View">
+                <div class="project__media" style="--g1:#00c2a8; --g2:#9dfff0">
+                  <div class="project__inner"><span class="project__glyph">T</span></div>
+                </div>
+                <div class="project__info">
+                  <span class="project__num">03</span>
+                  <h3 class="project__name">Tidal</h3>
+                  <span class="project__tags">Product launch · 3D</span>
+                </div>
+              </article>
+
+              <article class="project" data-cursor="View">
+                <div class="project__media" style="--g1:#d4ff3f; --g2:#7a9a00">
+                  <div class="project__inner"><span class="project__glyph">K</span></div>
+                </div>
+                <div class="project__info">
+                  <span class="project__num">04</span>
+                  <h3 class="project__name">Kinetic</h3>
+                  <span class="project__tags">Editorial · Typography</span>
+                </div>
+              </article>
+
+              <article class="project" data-cursor="View">
+                <div class="project__media" style="--g1:#ff3d77; --g2:#ffb3c9">
+                  <div class="project__inner"><span class="project__glyph">E</span></div>
+                </div>
+                <div class="project__info">
+                  <span class="project__num">05</span>
+                  <h3 class="project__name">Ember</h3>
+                  <span class="project__tags">Mobile app · Interaction</span>
+                </div>
+              </article>
+
+              <div class="work__end">
+                <h3>Your project<br />could be next.</h3>
+                <a href="#contact" class="btn magnetic" data-scroll-to data-cursor=""><span>Start a project</span><span>→</span></a>
+              </div>
+            </div>
+            <div class="work__progress" aria-hidden="true"><span></span></div>
+          </section>
+
+          <!-- ================= SERVICES (stacking cards) ================= -->
+          <section class="services" id="services">
+            <div class="services__head">
+              <div>
+                <span class="section-label">(03) — Services</span>
+                <h2 class="section-title" data-split>What we do best</h2>
+              </div>
+              <p class="services__intro">Four disciplines, one team. We move from strategy to production without hand-offs, so the idea survives all the way to launch.</p>
+            </div>
+
+            <div class="stack">
+              <article class="stack__card" style="--c:#f1eee8">
+                <div class="stack__shade"></div>
+                <span class="stack__num">01</span>
+                <div class="stack__body">
+                  <h3>Strategy</h3>
+                  <p>We dig into your audience, product and market to define how your brand should move — not just how it should look.</p>
+                  <ul><li>Research &amp; positioning</li><li>Experience architecture</li><li>Motion principles</li></ul>
+                </div>
+              </article>
+              <article class="stack__card" style="--c:#d4ff3f">
+                <div class="stack__shade"></div>
+                <span class="stack__num">02</span>
+                <div class="stack__body">
+                  <h3>Design</h3>
+                  <p>Interfaces, identities and design systems built with motion in mind from the very first frame.</p>
+                  <ul><li>UI / UX design</li><li>Visual identity</li><li>Design systems</li></ul>
+                </div>
+              </article>
+              <article class="stack__card" style="--c:#b7a6ff">
+                <div class="stack__shade"></div>
+                <span class="stack__num">03</span>
+                <div class="stack__body">
+                  <h3>Motion</h3>
+                  <p>Choreography for the screen: micro-interactions, page transitions and scroll stories that guide attention.</p>
+                  <ul><li>Interaction design</li><li>Scroll storytelling</li><li>Brand animation</li></ul>
+                </div>
+              </article>
+              <article class="stack__card" style="--c:#ff8a5c">
+                <div class="stack__shade"></div>
+                <span class="stack__num">04</span>
+                <div class="stack__body">
+                  <h3>Engineering</h3>
+                  <p>Production-grade front-end with strict performance budgets, accessibility baked in and zero jank.</p>
+                  <ul><li>Creative development</li><li>WebGL &amp; 3D</li><li>Performance &amp; a11y</li></ul>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= LAB (Flip gallery) ================= -->
+          <section class="lab" id="lab">
+            <div class="lab__head">
+              <span class="section-label">(04) — Playground</span>
+              <h2 class="section-title" data-split>The lab</h2>
+            </div>
+
+            <div class="lab__controls">
+              <div class="lab__filters" role="group" aria-label="Filter experiments">
+                <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter" data-filter="3d" aria-pressed="false">3D</button>
+                <button class="filter" data-filter="ui" aria-pressed="false">Interface</button>
+                <button class="filter" data-filter="type" aria-pressed="false">Type</button>
+              </div>
+              <button class="lab__toggle magnetic" aria-pressed="false" data-cursor="">Grid / List</button>
+            </div>
+
+            <div class="lab__grid">
+              <div class="tile" data-cat="3d" data-cursor="Open" style="--g1:#7b5cff; --g2:#1d1046"><div class="tile__inner"></div><span class="tile__cat">3D</span><span class="tile__name">Orbit</span></div>
+              <div class="tile" data-cat="ui" data-cursor="Open" style="--g1:#00c2a8; --g2:#053d36"><div class="tile__inner"></div><span class="tile__cat">Interface</span><span class="tile__name">Liquid</span></div>
+              <div class="tile" data-cat="type" data-cursor="Open" style="--g1:#ff5b2e; --g2:#4a1405"><div class="tile__inner"></div><span class="tile__cat">Type</span><span class="tile__name">Glyph</span></div>
+              <div class="tile" data-cat="3d" data-cursor="Open" style="--g1:#ff3d77; --g2:#3f0a1c"><div class="tile__inner"></div><span class="tile__cat">3D</span><span class="tile__name">Prism</span></div>
+              <div class="tile" data-cat="ui" data-cursor="Open" style="--g1:#4d7cff; --g2:#0b1a4a"><div class="tile__inner"></div><span class="tile__cat">Interface</span><span class="tile__name">Pulse</span></div>
+              <div class="tile" data-cat="type" data-cursor="Open" style="--g1:#c9a227; --g2:#3b2d04"><div class="tile__inner"></div><span class="tile__cat">Type</span><span class="tile__name">Serif</span></div>
+              <div class="tile" data-cat="3d" data-cursor="Open" style="--g1:#8a5cff; --g2:#ff8a5c"><div class="tile__inner"></div><span class="tile__cat">3D</span><span class="tile__name">Fold</span></div>
+              <div class="tile" data-cat="ui" data-cursor="Open" style="--g1:#3ddc84; --g2:#08341c"><div class="tile__inner"></div><span class="tile__cat">Interface</span><span class="tile__name">Toggle</span></div>
+              <div class="tile" data-cat="type" data-cursor="Open" style="--g1:#a8cc22; --g2:#2a3404"><div class="tile__inner"></div><span class="tile__cat">Type</span><span class="tile__name">Kern</span></div>
+            </div>
+          </section>
+
+          <!-- ================= PROCESS (DrawSVG + MotionPath) ================= -->
+          <section class="process" id="process">
+            <span class="section-label">(05) — Process</span>
+            <h2 class="section-title" data-split>From spark to ship</h2>
+
+            <div class="process__wrap">
+              <svg class="process__svg" viewBox="0 0 200 1200" aria-hidden="true">
+                <path class="process__path process__path--bg" d="M100,0 C100,100 180,150 180,300 S20,450 20,600 S180,750 180,900 S100,1100 100,1200" />
+                <path class="process__path process__path--fg" d="M100,0 C100,100 180,150 180,300 S20,450 20,600 S180,750 180,900 S100,1100 100,1200" />
+                <g class="process__dot"><circle class="process__glow" r="18" /><circle r="7" /></g>
+              </svg>
+              <span class="process__line" aria-hidden="true"></span>
+
+              <article class="process__step is-left" style="--top:160px">
+                <span class="process__num">01</span>
+                <h3>Discover</h3>
+                <p>Workshops, audits and research to uncover the story only your brand can tell.</p>
+              </article>
+              <article class="process__step is-right" style="--top:460px">
+                <span class="process__num">02</span>
+                <h3>Design</h3>
+                <p>We sketch in motion from day one, prototyping transitions alongside layouts.</p>
+              </article>
+              <article class="process__step is-left" style="--top:760px">
+                <span class="process__num">03</span>
+                <h3>Animate</h3>
+                <p>Timelines are tuned frame by frame until every interaction feels inevitable.</p>
+              </article>
+              <article class="process__step is-right" style="--top:1020px">
+                <span class="process__num">04</span>
+                <h3>Ship</h3>
+                <p>Performance-tested, accessible code delivered with a living motion guide.</p>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="footer" id="contact">
+          <div class="footer__inner">
+            <div class="footer__top">
+              <span class="section-label">(06) — Contact</span>
+              <p class="footer__lead">Have an idea that needs to move?</p>
+            </div>
+            <h2 class="footer__title">
+              <a href="mailto:hello@example.com" class="footer__cta magnetic" data-strength="0.12" data-cursor="">Let's talk</a>
+            </h2>
+            <div class="footer__bottom">
+              <div class="footer__socials">
+                <a href="#" data-cursor="">Instagram</a>
+                <a href="#" data-cursor="">Dribbble</a>
+                <a href="#" data-cursor="">LinkedIn</a>
+              </div>
+              <span>Local time <b data-clock>--:--</b></span>
+              <a href="#top" data-scroll-to data-cursor="">Back to top ↑</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
